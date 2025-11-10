@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>SenaMatch</title>
+  <link rel="stylesheet" href="css/styleNivel.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@100..900&display=swap" rel="stylesheet">
+
+</head>
+<body>
+      <!-- Loader pantalla completa -->
+  <div id="loader" class="loader">
+    <div class="spinner"></div>
+    <p>Cargando...</p>
+  </div>
+
+
+      <!-- FONDO DE ESTRELLAS DETRÁS DE TODO -->
+  <div class="fondo-estrellas"></div>
+
+    <!-- OLA SUPERIOR -->
+  <div class="ola-fondo">
+    <svg viewBox="0 0 1440 320">
+      <path fill="#ffffff" fill-opacity="1" 
+        d="M0,160L48,165.3C96,171,192,181,288,165.3C384,149,480,107,576,85.3C672,64,768,64,864,96C960,128,1056,192,1152,208C1248,224,1344,192,1392,176L1440,160L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z">
+      </path>
+    </svg>
+  </div>
+
+    <!-- ESTRELLA GIRATORIA -->
+  <div class="estrella-container">
+    <img src="img/star1.png" class="estrella" alt="Estrella animada">
+  </div>
+  <div class="layer-blur"></div>
+
+  <div class="container">
+    <header>
+          <div class="logo-contenedor">
+          <a href="index.html">
+          <img src="img/logo.png" alt="Logo SeñaMatch" class="logo-header">
+          </a>
+          <h1 class="titulo-header">
+          <a href="index.html">señamatch</a>
+          </h1>
+        </div>
+      <nav>
+        <a  href="#">Instrucciones</a>
+      </nav>
+    </header>
+
+    <main>
+          <!-- Barra de progreso -->
+
+
+  <!-- Título -->
+  <h2 class="titulo-niveles" data-aos="fade-down" data-aos-duration="2000">Niveles</h2>
+
+
+        <section class="niveles-container">
+  <a href="vocales.html" id="nivel1"><div class="nivel progreso">
+    <div class="nivel-num">1</div>
+    <div class="nivel-icono">🎮</div>
+    <p>Vocales</p>
+  </div></a>
+
+  <!-- Nivel 2 - bloqueado inicialmente -->
+  <a href="vocales.html" id="nivel2" class="bloqueado"><div class="nivel">
+    <div class="nivel-num">2</div>
+    <div class="nivel-icono">🔒</div>
+    <p>Abecedario 1</p>
+  </div></a>
+
+  <!-- Nivel 3 - bloqueado inicialmente -->
+  <a href="abecedario2.html" id="nivel3" class="bloqueado"><div class="nivel">
+    <div class="nivel-num">3</div>
+    <div class="nivel-icono">🔒</div>
+    <p>Abecedario 2</p>
+  </div></a>
+
+    </main>
+
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script>
+    AOS.init();
+  </script>
+    <script src="js/progreso.js"></script>
+  <script>
+  actualizarProgresoNiveles();
+  </script>
+
+<script>
+  // Ocultar loader cuando todo esté cargado
+  window.addEventListener("load", () => {
+    const loader = document.getElementById("loader");
+    loader.style.opacity = "0";
+    loader.style.visibility = "hidden";
+  });
+</script>
+
+</body>
+
+
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MEMORAMA</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@100..900&display=swap" rel="stylesheet">
+  <!-- favicon -->
+  <link rel="icon" href="iron.ico">
+
+  <div id="imagenParContenedor" class="imagen-par-contenedor">
+  <img id="imagenParActual" src="" alt="Letra Actual" class="imagen-letra-actual">
+
+  </div>
+
+  <script type="module" src="https://unpkg.com/@splinetool/viewer@1.10.44/build/spline-viewer.js"></script>
+<spline-viewer url="https://prod.spline.design/vUkNlWHHEV4B5sZm/scene.splinecode?nocache=3"></spline-viewer>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      overflow: hidden;
+    }
+
+  .header-superior {
+  position: fixed;
+  top: 6%;
+  left: 6%;
+  z-index: 2000; /* por encima del fondo */
+}
+
+.logo-contenedor {
+  display: flex;
+  flex-direction: column; /* texto debajo del logo */
+  align-items: center;
+  text-align: center;
+  text-decoration: none; /* quita subrayado */
+}
+
+.logo-header {
+  width: 12vw; /* ajusta tamaño */
+  max-width: 200px;
+  height: auto;
+  display: inline-block;
+  transition: transform 1s ease;
+}
+.logo-header:hover{
+  transform: rotateY(360deg);
+}
+
+.texto-logo {
+  font-family: "Lexend Deca", sans-serif;
+  font-size: 2rem;
+  color: #e7e7e7; /* ajusta según contraste con el fondo */
+  margin-top: 5px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+    .contenedor-encabezado {
+      max-width: 800px;
+      margin: 0 auto;
+      margin-top: 120px;
+    }
+
+    .texto-encabezado h2 {
+      font-family: "Lexend Deca", sans-serif;
+      font-size: 60px;
+      color: #ffcc00;
+      font-weight: bold;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      margin: 0;
+      letter-spacing: 2px;
+    }
+
+    .boton-redireccion{
+      background-color: #5054c6;
+      border: none;
+      color: #fff;
+      margin: 10px;
+      padding: 15px 32px;
+      text-decoration: none;
+      font-size: 1.4rem;
+      border-radius: 50px;
+      font-family: "Lexend Deca", sans-serif;
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      cursor: pointer;
+      z-index: 1000;
+    }
+
+    #mensajeVictoria {
+      position: fixed;
+      top: 45%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background-color: #fffbe6;
+      color: #4b0082;
+      padding: 30px 50px;
+      border: 3px solid #ffcc00;
+      border-radius: 15px;
+      font-size: 2rem;
+      text-align: center;
+      z-index: 1000;
+      box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.3);
+      display: none;
+    }
+    .imagen-par-contenedor {
+    position: absolute;
+    top: 8%; /* Ajusta según lo que se vea mejor */
+    left: 50%;
+    transform: translateX(-50%) scale(0.8);
+    display: none; /* Cambiado de block a flex */
+    align-items: flex-start; /* Alineación vertical centrada */
+    justify-content: center; /* Opcional: centrar los elementos */
+    gap: 0px; /* Espacio entre la imagen y el modelo spline */
+    z-index: 1;
+    opacity: 0;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+    .imagen-par-contenedor.mostrar{
+      display: flex;
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+
+    .imagen-letra-actual {
+      width: 250px;
+      height: 300px;
+      z-index: 10;
+      transition: opacity 0.3s ease;
+      animation: aparecer 0.5s ease;
+    }
+
+    @keyframes aparecer {
+      0% { transform: scale(0.5); opacity: 0; }
+      60% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+
+    spline-viewer {
+        position: fixed; /* siempre fijo en pantalla */
+      top: 0;
+      left: 0;
+      width: 100vw; /* ocupa todo el ancho de la ventana */
+      height: 110vh; /* ocupa todo el alto de la ventana */
+      z-index: -1; /* lo manda al fondo, debajo de todo */
+       /* no bloquea clics en otros elementos */
+      overflow: hidden; /* sin scroll interno */
+      opacity: 1;
+    }
+  </style>
+</head>
+
+<body>
+    <body>
+  <!-- Loader pantalla completa -->
+    <div id="loader" class="loader">
+    <div class="spinner"></div>
+    <p>Cargando...</p>
+    </div>
+
+    <img class="image-gradient" src="img/starsBackground.png" alt="gradient">
+
+  
+    
+  <div class="contenido-header">
+    <div class="contenedor-encabezado">
+      <div class="texto-encabezado">
+        <h2>Vocales</h2>
+      </div>
+    </div>
+  </div>
+
+
+  <div id="mensajePar" class="popup-par">
+    <div class="popup-content">
+      <img src="./3.png" alt="Felicidades" />
+      <div class="popup-texto">
+      <p>!Bien hecho! has encontrado un par.!Bien hecho! has encontrado un par.!Bien hecho! has encontrado un par.!Bien hecho! has encontrado un par.!Bien hecho! has encontrado un par.</p>
+      <button onclick="cerrarMensajePar()">Continuar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tablero" id="tablero">
+    <!-- Aquí se generarán las cartas -->
+    <p>Contenido del tablero aquí.</p>
+  </div>
+
+
+
+  <a href="index.html" class="boton-redireccion"><strong>volver al inicio </strong></a>
+
+  <!-- 🎉 MENSAJE DE VICTORIA -->
+  <div id="mensajeVictoria">
+    🎉 ¡Felicidades! Has encontrado todas las parejas.
+  </div>
+
+  <div class="barra-inferior">
+  <button class="btn-intentar" onclick="reiniciarNivel()">Reiniciar</button>
+
+  <div class="barra-progreso-contenedor">
+    <div class="barra-progreso" id="barraProgreso"></div>
+  </div>
+
+  <button id="btnSiguiente" class="btn-siguiente" onclick="siguienteNivel()" disabled>→</button>
+</div>
+
+  <script src="js/logic.js"></script>
+  <script>
+  // Ocultar loader cuando todo esté cargado
+  window.addEventListener("load", () => {
+    setTimeout(() => {
+        const loader = document.getElementById("loader");
+        loader.style.opacity = "0";
+        loader.style.visibility = "hidden";
+      }, 700);
+    
+  });
+</script>
+</body>
+
+<header class="header-superior">
+  <a href="index.html" class="logo-contenedor">
+    <img src="img/logo.png" alt="Logo SeñaMatch" class="logo-header">
+    <span class="texto-logo">señamatch</span>
+  </a>
+</header>
+
+
+
+
+
+</html>
+

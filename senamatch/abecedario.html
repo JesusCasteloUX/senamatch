@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MEMORAMA</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@100..900&display=swap" rel="stylesheet">
+  <!-- favicon -->
+  <link rel="icon" href="iron.ico">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+    }
+
+    .contenedor-encabezado {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .texto-encabezado h2 {
+      font-size: 60px;
+      color: #ffcc00;
+      font-weight: bold;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      margin: 0;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .boton-redireccion{
+      background-color: #5054c6;
+      border: none;
+      color: #fff;
+      margin: 10px;
+      padding: 15px 32px;
+      text-decoration: none;
+      font-size: 1.4rem;
+      border-radius: 12px;
+      font-family: sans-serif;
+    }
+
+    #mensajeVictoria {
+      position: fixed;
+      top: 45%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background-color: #fffbe6;
+      color: #4b0082;
+      padding: 30px 50px;
+      border: 3px solid #ffcc00;
+      border-radius: 15px;
+      font-size: 2rem;
+      text-align: center;
+      z-index: 1000;
+      box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.3);
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+    <img class="image-gradient" src="img/starsBackground.png" alt="gradient">
+    
+  <div class="contenido-header">
+    <div class="contenedor-encabezado">
+      <div class="texto-encabezado">
+        <h2>VOCALES</h2>
+      </div>
+    </div>
+  </div>
+
+  <div id="mensajePar" class="popup-par">
+    <div class="popup-content">
+      <img src="./3.png" alt="Felicidades" />
+      <div class="popup-texto">
+      <p>!Bien hecho! has encontrado un par.!Bien hecho! has encontrado un par.!Bien hecho! has encontrado un par.!Bien hecho! has encontrado un par.!Bien hecho! has encontrado un par.</p>
+      <button onclick="cerrarMensajePar()">Continuar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tablero" id="tablero">
+    <!-- Aquí se generarán las cartas -->
+    <p>Contenido del tablero aquí.</p>
+  </div>
+
+
+
+  <a href="index.html" class="boton-redireccion"><strong>Volver al Inicio </strong></a>
+
+  <!-- 🎉 MENSAJE DE VICTORIA -->
+  <div id="mensajeVictoria">
+    🎉 ¡Felicidades! Has encontrado todas las parejas.
+  </div>
+
+  <div class="barra-inferior">
+  <button class="btn-intentar" onclick="reiniciarNivel()">Reiniciar</button>
+
+  <div class="barra-progreso-contenedor">
+    <div class="barra-progreso" id="barraProgreso"></div>
+  </div>
+
+  <button id="btnSiguiente" class="btn-siguiente" onclick="siguienteNivel()" disabled>→</button>
+</div>
+
+  <script src="js/logic.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>SenaMatch</title>
+  <link rel="stylesheet" href="css/styleInicio.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+      <!-- FONDO DE ESTRELLAS DETRÁS DE TODO -->
+  <div class="fondo-estrellas"></div>
+
+    <!-- OLA SUPERIOR -->
+  <div class="ola-fondo">
+    <svg viewBox="0 0 1440 320">
+      <path fill="#ffffff" fill-opacity="1" 
+        d="M0,160L48,165.3C96,171,192,181,288,165.3C384,149,480,107,576,85.3C672,64,768,64,864,96C960,128,1056,192,1152,208C1248,224,1344,192,1392,176L1440,160L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z">
+      </path>
+    </svg>
+  </div>
+
+    <!-- ESTRELLA GIRATORIA -->
+  <div class="estrella-container">
+    <img src="img/star1.png" class="estrella" alt="Estrella animada">
+  </div>
+  <div class="layer-blur"></div>
+
+  <div class="container">
+    <header>
+        <div class="logo-contenedor">
+              <a data-aos="fade-down" data-aos-duration="2000" href="#">
+              <img src="img/logo.png" alt="Logo SeñaMatch" class="logo-header">
+              </a>
+              <h1 class="titulo-header" data-aos="fade-down" data-aos-duration="2000">
+              <a href="#">señamatch</a>
+              </h1>
+        </div>
+      <nav>
+        <a data-aos="fade-down" data-aos-duration="2000"  href="#">Instrucciones</a>
+        
+      </nav>
+    </header>
+
+    <main>
+    <div class="content">
+
+      <h1 data-aos="fade-zoom-in"
+      data-aos-easing="ease-in-back"
+      data-aos-delay="300"
+      data-aos-offset="0" data-aos-duration="2000">¡Aprende lenguaje de señas jugando!</br></h1>
+
+      <p data-aos="fade-zoom-in"
+      data-aos-easing="ease-in-back"
+      data-aos-delay="300"
+      data-aos-offset="0" data-aos-duration="2500" class="description">
+      SeñaMatch es un juego educativo para niños donde podrán emparejar cartas con señas y su significado. Está pensado para fomentar la inclusión, la empatía y la diversión al mismo tiempo.
+      </p>
+
+      <div data-aos="fade-zoom-in"
+      data-aos-easing="ease-in-back"
+      data-aos-delay="300"
+      data-aos-offset="0" data-aos-duration="3000" class="buttons">
+        <a href="" class="btn-get-started">¿Cómo se juega? &gt;</a>
+        <a href="niveles.html" class="btn-play">Jugar &gt;</a>
+        </div>
+  
+      </div>
+    </main>
+
+    <spline-viewer data-aos="fade-zoom-in"
+    data-aos-easing="ease-in-back"
+    data-aos-delay="300"
+    data-aos-offset="0" data-aos-duration="3000" class="robot-3d" url="https://prod.spline.design/v75AhZzIjC-A2tKz/scene.splinecode"></spline-viewer>  
+
+
+  </div>
+
+  <script type="module" src="https://unpkg.com/@splinetool/viewer@1.9.92/build/spline-viewer.js"></script>
+  <script>
+    const estrella = document.querySelector('.estrella');
+    const estrellaContainer = document.querySelector('.estrella-container');
+
+    estrella.addEventListener('animationiteration', () => {
+      // Cambiar top de forma aleatoria
+      const nuevaTop = Math.floor(Math.random() * 250) + 50;
+      estrellaContainer.style.top = nuevaTop + 'px';
+
+      // Pequeño destello (opacidad) y escala
+      estrella.style.opacity = '1';
+      estrella.style.transform += ' scale(1.2)';
+      setTimeout(() => {
+        estrella.style.opacity = '0.8';
+        estrella.style.transform = estrella.style.transform.replace(' scale(1.2)', '');
+      }, 500);
+    });
+
+    // Crear estela periódicamente
+    setInterval(() => {
+      const trail = document.createElement('img');
+      trail.src = estrella.src;
+      trail.className = 'trail';
+      const rect = estrella.getBoundingClientRect();
+      trail.style.left = rect.left + 'px';
+      trail.style.top = rect.top + 'px';
+      trail.style.width = estrella.offsetWidth + 'px';
+      trail.style.height = estrella.offsetHeight + 'px';
+      document.body.appendChild(trail);
+      setTimeout(() => trail.remove(), 1000);
+    }, 200);
+  </script>
+
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script>
+    AOS.init();
+  </script>
+
+</body>
+</html>

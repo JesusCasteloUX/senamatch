@@ -1,0 +1,285 @@
+*{
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+    transition: all 0.9s;
+}
+body{
+    min-height: 100vh;
+    -webkit-perspective: 1000;
+    background: transparent;
+    background-size: cover;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.image-gradient{
+    position: absolute;
+    top: 0;
+    right: 0;
+    opacity: 0;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background: #4085a4;
+    z-index: 0;
+    pointer-events: none;
+    animation: moverFondo 10s linear infinite;
+} 
+
+  @keyframes moverFondo {
+      from { background-position: 0 0, 0 0; }
+      to { background-position: 1000px 0, 0 0; }
+    }
+
+.tablero{
+    width: 90%;
+    height: 80%;
+    margin-top: 20px;
+}
+.card-area{
+    display: inline-block;
+    margin: 5px;
+}
+.card-area, .card, .face{
+    width: 116px;
+    height: 150px;
+    min-width: 80px;
+    cursor: pointer;
+}
+
+.card{
+    position: relative;
+    transform-style: preserve-3d;
+    animation: iniciar 3s;
+}
+.face{
+    position: absolute;
+    backface-visibility: hidden;
+}
+.front{
+    transform: rotateY(180deg);
+}
+.front img{
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    border-radius: 5px;
+    border:2px solid white;
+    padding: 8px;
+}
+.back img{
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    border-radius: 10px;
+    border:3px solid white;
+}
+
+.new-game{
+    cursor: pointer;
+    font-size: 20px;
+    text-align: center;
+    margin: 10px;
+    padding: 20px;
+    width: 150px;
+    height: 25px;
+    border-radius: 10px;
+    background-color: white;
+}
+/*GIRO DE CARAS DE LAS CARTAS  */
+@keyframes iniciar{
+    20%,90%{
+        transform: rotateY(180deg);
+    }
+    0%,100%{
+        transform:rotateY(0deg);
+    }
+}
+
+/*APARECER Y DESAPARECER MENSAJE  */
+.popup-par{
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.5s ease;
+    z-index: 1000;
+}
+
+.popup-content{
+  background: white;
+  color: black;
+  padding: 2rem;
+  border-radius: 1rem;
+  display: flex; /* ACTIVAR Flexbox para dividir imagen y texto */
+  align-items: center;
+  gap: 2rem;
+  width: 800px; 
+  height: 400px;
+  max-width: 90%;
+  animation: bounce 0.5s ease;
+  position: relative; /* Para posicionar el botón */
+}
+
+.popup-content img{
+    width: 350px;
+    height: auto;
+    border-radius: 1rem;
+}
+
+.popup-texto {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  position: relative;
+
+}
+
+.popup-texto p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.popup-texto button {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  padding: 0.5rem 1.2rem;
+  font-size: 1rem;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+/*BARRA DE PROGRESO Y BOTON DE SIGUIENTE NIVEL  */
+
+.barra-inferior {
+  position: fixed;
+  bottom: 10%;
+  width: 100%;
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 900px;
+  margin: 15px auto;
+  padding: 10px 20px;
+  z-index: 999;
+}
+
+.btn-intentar, .btn-siguiente {
+  background: #f0f0f0;
+  border: none;
+  padding: 10px 20px;
+  font-size: 1rem;
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: "Lexend Deca",sans-serif;
+  transition: background 0.3s;
+}
+
+.btn-intentar:hover {
+  background: #dcdcdc;
+}
+
+.btn-siguiente {
+  background: #2ee59d;
+  color: white;
+  font-weight: bold;
+  width: 15%;
+}
+
+.btn-siguiente:hover {
+  background: #27d38d;
+}
+
+.btn-siguiente:disabled {
+  background: #b8e6d5;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.btn-siguiente.activo {
+  background: #2ee59d;
+  cursor: pointer;
+  opacity: 1;
+}
+
+.barra-progreso-contenedor {
+  flex: 1;
+  margin: 0 20px;
+  background: #eee;
+  height: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.barra-progreso {
+  height: 100%;
+  width: 0%;
+  background: #2ee59d;
+  transition: width 0.3s;
+}
+
+@keyframes fadeIn{
+    from { opacity: 0;}
+    to {opacity: 1;}
+}
+
+@keyframes bounce {
+    0% {transform: scale(0.5);}
+    60% {transform: scale(1.1);}
+    100% {transform: scale(1);}
+}
+
+    /*PANTALLA DE CARGA*/
+    .loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(255,255,255,1);
+  display: flex; /* visible al inicio */
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 3000; /* por encima de todo */
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+/* Spinner animado */
+.spinner {
+  width: 60px;
+  height: 60px;
+  border: 6px solid #ddd;
+  border-top: 6px solid #5054c6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 15px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loader p {
+  font-family: "Lexend Deca", sans-serif;
+  font-size: 1.2rem;
+  color: #5054c6;
+}
+
